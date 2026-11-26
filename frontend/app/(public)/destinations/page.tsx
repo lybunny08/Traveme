@@ -3,6 +3,7 @@
 import { useEffect, useState, Suspense, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getDestinations } from "@/lib/api";
+import { destinationCover } from "@/lib/coverImage";
 import DestinationCard from "@/components/destinations/DestinationCard";
 import DestinationFilters from "@/components/destinations/DestinationFilters";
 import Button from "@/components/ui/Button";
@@ -253,7 +254,7 @@ function DestinationsContent() {
                 location={dest.location}
                 description={dest.description}
                 price={dest.price_per_person}
-                coverImage={dest.images?.[0] || dest.cover_image_url}
+                coverImage={destinationCover(dest.images, dest.slug)}
                 rating={dest.avg_rating}
                 category={dest.category}
               />

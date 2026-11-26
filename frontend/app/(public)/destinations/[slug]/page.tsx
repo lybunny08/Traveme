@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { getDestination, createReview } from "@/lib/api";
+import { destinationImages } from "@/lib/coverImage";
 import { useAuth } from "@/app/AuthContext";
 import Button from "@/components/ui/Button";
 import { buttonClasses } from "@/components/ui/Button";
@@ -226,8 +227,8 @@ export default function DestinationDetailPage() {
   if (loading) return <DetailSkeleton />;
   if (error || !destination) return <ErrorState message={error || "Destination not found."} />;
 
-  const heroSrc =
-    destination.images?.[0] || destination.cover_image_url || "/images/hero1.jpg";
+  const photos = destinationImages(destination.images, destination.slug);
+  const heroSrc = photos[0];
 
   return (
     <div>
@@ -307,11 +308,11 @@ export default function DestinationDetailPage() {
             </div>
 
             {/* Gallery */}
-            {destination.images && destination.images.length > 1 && (
+            {photos.length > 1 && (
               <div>
                 <h2 className="text-2xl font-semibold text-neutral-900 mb-4">Gallery</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {destination.images.slice(1).map((src, index) => (
+                  {photos.slice(1).map((src, index) => (
                     <div key={src} className="relative h-64 rounded-xl overflow-hidden bg-neutral-100">
                       <Image
                         src={src}

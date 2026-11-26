@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { getDestinations } from '@/lib/api';
+import { destinationCover } from '@/lib/coverImage';
 import DestinationCard from '@/components/destinations/DestinationCard';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
@@ -104,7 +105,7 @@ export default function RecommendedDestinations() {
             location: d.location,
             description: d.description,
             price: Number(d.price_per_person),
-            coverImage: d.images?.[0],
+            coverImage: destinationCover(d.images, d.slug),
             rating: d.avg_rating ? Number(d.avg_rating) : undefined,
             category: d.category,
           }));

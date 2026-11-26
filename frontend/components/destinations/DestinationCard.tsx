@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Star, ArrowRight } from 'lucide-react';
+import { destinationCover } from '@/lib/coverImage';
 
 interface DestinationCardProps {
   name: string;
@@ -16,7 +17,7 @@ interface DestinationCardProps {
 }
 
 export default function DestinationCard({ name, slug, location, description, price, coverImage, rating }: DestinationCardProps) {
-  const imgSrc = coverImage || '/images/destinations/parisian-romance-1.jpg';
+  const imgSrc = destinationCover(coverImage ? [coverImage] : [], slug);
   
   return (
     <Link href={`/destinations/${slug}`} className="group block">

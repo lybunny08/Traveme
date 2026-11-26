@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { getDestination, createBooking } from "@/lib/api";
+import { destinationCover } from "@/lib/coverImage";
 import { useAuth } from "@/app/AuthContext";
 import Button from "@/components/ui/Button";
 import { buttonClasses } from "@/components/ui/Button";
@@ -348,7 +349,7 @@ export default function BookingPage() {
                 <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
                   <Image
                     src={
-                      destination.images?.[0] || destination.cover_image_url || "/images/pool.jpg"
+                      destinationCover(destination.images, destination.slug)
                     }
                     alt={destination.name}
                     fill
@@ -461,7 +462,7 @@ export default function BookingPage() {
               <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
                 <Image
                   src={
-                    destination.images?.[0] || destination.cover_image_url || "/images/pool.jpg"
+                    destinationCover(destination.images, destination.slug)
                   }
                   alt={destination.name}
                   fill

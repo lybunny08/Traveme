@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getDestinations } from '@/lib/api';
+import { destinationCover } from '@/lib/coverImage';
 import { buttonClasses } from '@/components/ui/Button';
 import imagebg from '@/public/images/pool.jpg'
 
@@ -78,7 +79,7 @@ export default function FeaturedStay() {
               {/* Côté Gauche (Image) */}
               <div className="relative h-56 rounded-xl overflow-hidden">
                 <Image
-                  src={featured.images?.[0] || '/images/destinations/santorini-paradise-1.jpg'}
+                  src={destinationCover(featured.images, featured.slug)}
                   alt={featured.name}
                   fill
                   className="object-cover"
