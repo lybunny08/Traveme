@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { getBlogPosts } from "@/lib/api";
+import { blogCover } from "@/lib/coverImage";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import {
@@ -244,9 +245,7 @@ function BlogContent() {
                 {/* Cover image */}
                 <div className="relative h-56 overflow-hidden">
                   <Image
-                    src={
-                      post.cover_image || "/images/italy.jpg"
-                    }
+                    src={blogCover(post.cover_image, post.slug)}
                     alt={post.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

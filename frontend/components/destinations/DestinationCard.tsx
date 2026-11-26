@@ -16,7 +16,7 @@ interface DestinationCardProps {
 }
 
 export default function DestinationCard({ name, slug, location, description, price, coverImage, rating }: DestinationCardProps) {
-  const imgSrc = coverImage || 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=600';
+  const imgSrc = coverImage || '/images/destinations/parisian-romance-1.jpg';
   
   return (
     <Link href={`/destinations/${slug}`} className="group block">

@@ -5,7 +5,8 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { getBlogPost } from "@/lib/api";
-import Button from "@/components/ui/Button";
+import { blogCover } from "@/lib/coverImage";
+import { buttonClasses } from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import {
   ArrowLeft,
@@ -71,11 +72,9 @@ function ErrorState({ message }: { message: string }) {
         Post not found
       </h2>
       <p className="text-neutral-500 max-w-md mb-6">{message}</p>
-      <Link href="/blog">
-        <Button variant="secondary" size="md" className="gap-2">
-          <ArrowLeft size={18} />
-          Back to Blog
-        </Button>
+      <Link href="/blog" className={buttonClasses("secondary", "md", "gap-2")}>
+        <ArrowLeft size={18} />
+        Back to Blog
       </Link>
     </div>
   );
@@ -123,9 +122,7 @@ export default function BlogDetailPage() {
       {/* ========== COVER IMAGE ========== */}
       <div className="relative h-80 w-full overflow-hidden">
         <Image
-          src={
-            post.cover_image || "/images/italy.jpg"
-          }
+          src={blogCover(post.cover_image, post.slug)}
           alt={post.title}
           fill
           className="object-cover"
@@ -201,11 +198,9 @@ export default function BlogDetailPage() {
 
         {/* Back to Blog */}
         <div className="mt-12">
-          <Link href="/blog">
-            <Button variant="secondary" size="md" className="gap-2">
-              <ArrowLeft size={18} />
-              Back to Blog
-            </Button>
+          <Link href="/blog" className={buttonClasses("secondary", "md", "gap-2")}>
+            <ArrowLeft size={18} />
+            Back to Blog
           </Link>
         </div>
       </article>

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getDestinations } from '@/lib/api';
-import Button from '@/components/ui/Button';
+import { buttonClasses } from '@/components/ui/Button';
 import imagebg from '@/public/images/pool.jpg'
 
 interface Destination {
@@ -78,7 +78,7 @@ export default function FeaturedStay() {
               {/* Côté Gauche (Image) */}
               <div className="relative h-56 rounded-xl overflow-hidden">
                 <Image
-                  src={featured.images?.[0] || 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=600'}
+                  src={featured.images?.[0] || '/images/destinations/santorini-paradise-1.jpg'}
                   alt={featured.name}
                   fill
                   className="object-cover"
@@ -103,10 +103,11 @@ export default function FeaturedStay() {
                   </span>
                 </div>
                 
-                <Link href={`/destinations/${featured.slug}`}>
-                  <Button variant="primary" size="md" className="mt-4 w-full">
-                    See More
-                  </Button>
+                <Link
+                  href={`/destinations/${featured.slug}`}
+                  className={buttonClasses('primary', 'md', 'mt-4 w-full')}
+                >
+                  See More
                 </Link>
               </div>
             </div>

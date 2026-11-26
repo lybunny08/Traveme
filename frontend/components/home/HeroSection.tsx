@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import Button from '@/components/ui/Button';
+import { buttonClasses } from '@/components/ui/Button';
 import hero1 from '@/public/images/hero1.jpg'
 import hero2 from '@/public/images/hero2.jpg'
 import hero3 from '@/public/images/hero3.jpg'
@@ -64,11 +64,9 @@ export default function HeroSection() {
             Turn your dream destinations into unforgettable realities
           </p>
           <div className="mt-5 flex gap-4 flex-wrap">
-            <Link href="/destinations">
-              <Button variant="primary" size="md" className='flex gap-4'>
-                Explore Destinations
-                <ArrowRight size={20} ></ArrowRight>
-              </Button>
+            <Link href="/destinations" className={buttonClasses('primary', 'md', 'flex gap-4')}>
+              Explore Destinations
+              <ArrowRight size={20} ></ArrowRight>
             </Link>
           </div>
         </div>

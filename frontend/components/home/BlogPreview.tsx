@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getBlogPosts } from '@/lib/api';
+import { blogCover } from '@/lib/coverImage';
 import { CalendarDays } from 'lucide-react';
 
 interface BlogPost {
@@ -84,7 +85,7 @@ export default function BlogPreview() {
               >
                 <div className="relative h-80 rounded-2xl overflow-hidden">
                   <Image
-                    src={post.cover_image || 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=600'}
+                    src={blogCover(post.cover_image, post.slug)}
                     alt={post.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

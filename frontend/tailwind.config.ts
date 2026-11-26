@@ -17,6 +17,9 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
+      maxWidth: {
+        "8xl": "1440px",
+      },
     },
   },
   plugins: [],

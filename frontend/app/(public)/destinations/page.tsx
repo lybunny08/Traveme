@@ -253,7 +253,7 @@ function DestinationsContent() {
                 location={dest.location}
                 description={dest.description}
                 price={dest.price_per_person}
-                coverImage={dest.cover_image_url}
+                coverImage={dest.images?.[0] || dest.cover_image_url}
                 rating={dest.avg_rating}
                 category={dest.category}
               />

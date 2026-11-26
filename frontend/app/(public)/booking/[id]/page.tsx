@@ -7,6 +7,7 @@ import Link from "next/link";
 import { getDestination, createBooking } from "@/lib/api";
 import { useAuth } from "@/app/AuthContext";
 import Button from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Textarea from "@/components/ui/Textarea";
 import {
@@ -103,11 +104,9 @@ function ErrorState({ message }: { message: string }) {
         Destination not found
       </h2>
       <p className="text-neutral-500 max-w-md mb-6">{message}</p>
-      <Link href="/destinations">
-        <Button variant="secondary" size="md" className="gap-2">
-          <ArrowLeft size={18} />
-          Back to Destinations
-        </Button>
+      <Link href="/destinations" className={buttonClasses("secondary", "md", "gap-2")}>
+        <ArrowLeft size={18} />
+        Back to Destinations
       </Link>
     </div>
   );
@@ -170,10 +169,8 @@ function BookingSuccess({
         <Button variant="primary" size="md" onClick={onBack}>
           Book Another Trip
         </Button>
-        <Link href="/">
-          <Button variant="secondary" size="md">
-            Go Home
-          </Button>
+        <Link href="/" className={buttonClasses("secondary", "md")}>
+          Go Home
         </Link>
       </div>
     </div>
@@ -328,16 +325,12 @@ export default function BookingPage() {
                 Please sign in or create an account to continue with your booking.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link href="/login">
-                  <Button variant="primary" size="md" className="gap-2">
-                    <LogIn size={18} />
-                    Sign In
-                  </Button>
+                <Link href="/login" className={buttonClasses("primary", "md", "gap-2")}>
+                  <LogIn size={18} />
+                  Sign In
                 </Link>
-                <Link href="/register">
-                  <Button variant="secondary" size="md">
-                    Create Account
-                  </Button>
+                <Link href="/register" className={buttonClasses("secondary", "md")}>
+                  Create Account
                 </Link>
               </div>
             </div>
@@ -355,7 +348,7 @@ export default function BookingPage() {
                 <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
                   <Image
                     src={
-                      destination.cover_image_url || "/images/pool.jpg"
+                      destination.images?.[0] || destination.cover_image_url || "/images/pool.jpg"
                     }
                     alt={destination.name}
                     fill
@@ -468,7 +461,7 @@ export default function BookingPage() {
               <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
                 <Image
                   src={
-                    destination.cover_image_url || "/images/pool.jpg"
+                    destination.images?.[0] || destination.cover_image_url || "/images/pool.jpg"
                   }
                   alt={destination.name}
                   fill

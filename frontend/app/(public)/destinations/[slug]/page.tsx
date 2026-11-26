@@ -7,6 +7,7 @@ import Link from "next/link";
 import { getDestination, createReview } from "@/lib/api";
 import { useAuth } from "@/app/AuthContext";
 import Button from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import Textarea from "@/components/ui/Textarea";
 import {
@@ -226,7 +227,7 @@ export default function DestinationDetailPage() {
   if (error || !destination) return <ErrorState message={error || "Destination not found."} />;
 
   const heroSrc =
-    destination.cover_image_url || "/images/hero1.jpg";
+    destination.images?.[0] || destination.cover_image_url || "/images/hero1.jpg";
 
   return (
     <div>
@@ -304,6 +305,26 @@ export default function DestinationDetailPage() {
                 {destination.description}
               </p>
             </div>
+
+            {/* Gallery */}
+            {destination.images && destination.images.length > 1 && (
+              <div>
+                <h2 className="text-2xl font-semibold text-neutral-900 mb-4">Gallery</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {destination.images.slice(1).map((src, index) => (
+                    <div key={src} className="relative h-64 rounded-xl overflow-hidden bg-neutral-100">
+                      <Image
+                        src={src}
+                        alt={`${destination.name} photo ${index + 2}`}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Book button (mobile) */}
             <div className="lg:hidden">
@@ -426,10 +447,8 @@ export default function DestinationDetailPage() {
                   <p className="text-neutral-600 mb-3">
                     Please sign in to leave a review.
                   </p>
-                  <Link href="/login">
-                    <Button variant="secondary" size="sm">
-                      Sign In
-                    </Button>
+                  <Link href="/login" className={buttonClasses("secondary", "sm")}>
+                    Sign In
                   </Link>
                 </div>
               )}

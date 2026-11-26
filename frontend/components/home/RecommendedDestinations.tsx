@@ -33,27 +33,44 @@ function SkeletonCard() {
   );
 }
 
+const DRAG_THRESHOLD = 5;
+
 export default function RecommendedDestinations() {
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [loading, setLoading] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const dragState = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
+  const dragState = useRef({
+    isDown: false,
+    startX: 0,
+    scrollLeft: 0,
+    didDrag: false,
+  });
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!scrollRef.current) return;
     dragState.current.isDown = true;
     dragState.current.startX = e.pageX - scrollRef.current.offsetLeft;
     dragState.current.scrollLeft = scrollRef.current.scrollLeft;
+    dragState.current.didDrag = false;
     setIsDragging(true);
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!dragState.current.isDown || !scrollRef.current) return;
-    e.preventDefault();
+    const state = dragState.current;
+    if (!state.isDown || !scrollRef.current) return;
+
     const x = e.pageX - scrollRef.current.offsetLeft;
-    const walk = (x - dragState.current.startX) * 1.5;
-    scrollRef.current.scrollLeft = dragState.current.scrollLeft - walk;
+    const walk = (x - state.startX) * 1.5;
+
+    if (!state.didDrag && Math.abs(walk) <= DRAG_THRESHOLD) return;
+
+    if (!state.didDrag) {
+      state.didDrag = true;
+      setIsDragging(true);
+    }
+    e.preventDefault();
+    scrollRef.current.scrollLeft = state.scrollLeft - walk;
   };
 
   const handleMouseUp = () => {
@@ -63,7 +80,15 @@ export default function RecommendedDestinations() {
 
   const handleMouseLeave = () => {
     dragState.current.isDown = false;
+    dragState.current.didDrag = false;
     setIsDragging(false);
+  };
+
+  const handleClickCapture = (e: React.MouseEvent) => {
+    if (!dragState.current.didDrag) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragState.current.didDrag = false;
   };
 
   useEffect(() => {
@@ -140,13 +165,14 @@ export default function RecommendedDestinations() {
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseLeave}
+            onClickCapture={handleClickCapture}
             className={`flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-2 select-none ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {destinations.slice(0, 8).map((dest) => (
-              <div key={dest.id} className={`snap-start shrink-0 w-[360px] ${isDragging ? 'pointer-events-none' : ''}`}>
+              <div key={dest.id} className="snap-start shrink-0 w-[360px]">
                 <DestinationCard
                   name={dest.name}
                   slug={dest.slug}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MapPin, Menu, X } from "lucide-react";
 import { useAuth } from "@/app/AuthContext";
-import Button from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 
 export default function Navbar() {
   const { user, isLoading } = useAuth();
@@ -76,26 +76,26 @@ export default function Navbar() {
                 transparent ? "bg-white/20" : "bg-neutral-100"
               }`} />
             ) : user ? (
-              <Link href={user.role === "admin" ? "/admin" : "/dashboard"}>
-                <Button variant="secondary" size="sm">
-                  {user.role === "admin" ? "Admin" : "Dashboard"}
-                </Button>
+              <Link
+                href={user.role === "admin" ? "/admin" : "/dashboard"}
+                className={buttonClasses("secondary", "sm")}
+              >
+                {user.role === "admin" ? "Admin" : "Dashboard"}
               </Link>
             ) : (
               <>
-                <Link href="/login">
-                  <Button
-                    variant={transparent ? "outline" : "ghost"}
-                    size="sm"
-                    className={transparent ? "border-white/60 text-white hover:bg-white/10" : ""}
-                  >
-                    Sign In
-                  </Button>
+                <Link
+                  href="/login"
+                  className={buttonClasses(
+                    transparent ? "outline" : "ghost",
+                    "sm",
+                    transparent ? "border-white/60 text-white hover:bg-white/10" : ""
+                  )}
+                >
+                  Sign In
                 </Link>
-                <Link href="/register">
-                  <Button variant="primary" size="sm">
-                    Register
-                  </Button>
+                <Link href="/register" className={buttonClasses("primary", "sm")}>
+                  Register
                 </Link>
               </>
             )}
@@ -147,26 +147,25 @@ export default function Navbar() {
               <Link
                 href={user.role === "admin" ? "/admin" : "/dashboard"}
                 onClick={() => setMobileOpen(false)}
+                className={buttonClasses("secondary", "sm", "w-full")}
               >
-                <Button variant="secondary" size="sm" className="w-full">
-                  {user.role === "admin" ? "Admin" : "Dashboard"}
-                </Button>
+                {user.role === "admin" ? "Admin" : "Dashboard"}
               </Link>
             ) : (
               <>
-                <Link href="/login" onClick={() => setMobileOpen(false)}>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className={`w-full ${transparent ? "text-white hover:bg-white/10" : ""}`}
-                  >
-                    Sign In
-                  </Button>
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className={buttonClasses("ghost", "sm", `w-full ${transparent ? "text-white hover:bg-white/10" : ""}`)}
+                >
+                  Sign In
                 </Link>
-                <Link href="/register" onClick={() => setMobileOpen(false)}>
-                  <Button variant="primary" size="sm" className="w-full">
-                    Register
-                  </Button>
+                <Link
+                  href="/register"
+                  onClick={() => setMobileOpen(false)}
+                  className={buttonClasses("primary", "sm", "w-full")}
+                >
+                  Register
                 </Link>
               </>
             )}

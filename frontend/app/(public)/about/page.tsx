@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { MapPin, Globe, Users, Award, Shield, Headphones, Heart, Plane } from 'lucide-react';
 import Link from 'next/link';
-import Button from '@/components/ui/Button';
+import { buttonClasses } from '@/components/ui/Button';
 
 const stats = [
   { icon: Globe, value: '50+', label: 'Countries' },
@@ -160,12 +160,8 @@ export default function AboutPage() {
             Browse our destinations and start planning the trip of your dreams today.
           </p>
           <div className="flex items-center justify-center gap-4 mt-8">
-            <Link href="/destinations">
-              <Button variant="primary" size="lg">Explore Destinations</Button>
-            </Link>
-            <Link href="/contact">
-              <Button variant="secondary" size="lg">Contact Us</Button>
-            </Link>
+            <Link href="/destinations" className={buttonClasses('primary', 'lg')}>Explore Destinations</Link>
+            <Link href="/contact" className={buttonClasses('secondary', 'lg')}>Contact Us</Link>
           </div>
         </div>
       </section>
